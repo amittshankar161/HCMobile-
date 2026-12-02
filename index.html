@@ -184,6 +184,22 @@ button:active:not(:disabled){transform:scale(.95)}
 .status{min-height:52px;text-align:center;margin:8px 0;font-size:17px;line-height:1.35}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .nums button{font-size:28px;font-weight:800;padding:18px}
+/* ---------- FC-style player cards ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px;margin:8px 0;justify-items:center}
+.pc{width:148px;border-radius:16px;padding:12px 10px 10px;text-align:center;position:relative;color:#0d1a24;box-shadow:0 8px 20px rgba(0,0,0,.35);transition:transform .2s ease,box-shadow .2s ease;background:linear-gradient(160deg,#c0c9d2,#6f7d89);border:2px solid #e6edf2;animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.pc:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.pc.t-bronze{background:linear-gradient(160deg,#e0a46b,#8c5526);border-color:#f0c29a;color:#2b1505}
+.pc.t-silver{background:linear-gradient(160deg,#eef2f5,#9aa6b1);border-color:#fff}
+.pc.t-gold{background:linear-gradient(160deg,#fbe39a,#b8862a);border-color:#fff0bd;color:#2b1d05}
+.pc.t-diamond{background:linear-gradient(135deg,#e8fbff 0%,#8fe3ff 35%,#ffffff 55%,#6ab8ff 100%);border-color:#fff;box-shadow:0 0 22px #8fe3ff}
+.pc-ovr{font-size:36px;font-weight:900;line-height:1;text-align:left;padding-left:4px}
+.pc-role{display:block;font-size:12px;font-weight:800;letter-spacing:1px;margin-top:3px}
+.pc-name{font-weight:800;font-size:14px;margin:12px 0 4px;min-height:34px;display:flex;align-items:center;justify-content:center;line-height:1.15}
+.pc-team{font-size:11px;opacity:.8}
+.pc-btn button{margin-top:8px;padding:8px 10px;font-size:13px;width:100%;background:#0d1a24;color:#fff;border-color:#0d1a24;font-weight:700}
+.pc.is-owned{opacity:.7}
+.pc-photo{width:72px;height:72px;border-radius:50%;margin:6px auto 0;background:rgba(0,0,0,.28);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.pc-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -201,6 +217,47 @@ button:active:not(:disabled){transform:scale(.95)}
   <h1>Welcome to HC Mobile</h1>
   <p>Hand cricket, reimagined. Pick a mode and play.</p>
   <button class="primary" id="startBtn">Start</button>
+</section>
+
+<!-- SIGN-IN GATE -->
+<section id="gate" class="screen cricket-bg">
+  <div class="cred-wrap">
+    <h1>Sign in</h1>
+    <p class="sub">Sign in with Google to play. Friends find you with your friend code.</p>
+    <button class="primary full" id="gateBtn">Sign in with Google</button>
+    <button class="full" id="gateOffline" style="margin-top:10px">Play offline for now</button>
+    <p class="sub" id="gateMsg"></p>
+  </div>
+</section>
+
+<!-- USERNAME -->
+<section id="username" class="screen cricket-bg">
+  <div class="cred-wrap">
+    <h1>Choose a username</h1>
+    <p class="sub">This is how your friends see you.</p>
+    <input class="search" id="unInput" placeholder="Username" maxlength="20">
+    <button class="primary full" id="unBtn">Continue</button>
+  </div>
+</section>
+
+<!-- INTRO CHOICE -->
+<section id="intro" class="screen cricket-bg">
+  <div class="cred-wrap">
+    <h1>New to HC Mobile?</h1>
+    <p class="sub">Do you want a quick tutorial, or do you already know the game?</p>
+    <button class="primary full" id="introTut">Show me the tutorial</button>
+    <button class="full" id="introSkip" style="margin-top:10px">I know the game</button>
+  </div>
+</section>
+
+<!-- TUTORIAL -->
+<section id="tutorial" class="screen cricket-bg">
+  <div class="cred-wrap">
+    <p class="sub" id="tutStep"></p>
+    <h1 id="tutTitle"></h1>
+    <p class="cred-note" id="tutBody" style="font-size:16px;color:var(--chalk)"></p>
+    <button class="primary full" id="tutNext">Next</button>
+  </div>
 </section>
 
 <!-- CREDITS -->
@@ -268,7 +325,7 @@ button:active:not(:disabled){transform:scale(.95)}
 <section id="draft" class="screen">
   <button class="back" data-go="home">&larr; Home</button>
   <h1>Welcome Draft</h1>
-  <p class="sub">Draft players up to 110 OVR. 107+ is a walkout.</p>
+  <p class="sub">Draft players up to 110 OVR. 107+ is a walkout. Top A guaranteed every 65 pulls, Top B every 15.</p>
 
   <div class="cur">
     <span>🪙 <b data-c="coins"></b></span>
@@ -288,11 +345,11 @@ button:active:not(:disabled){transform:scale(.95)}
   <button class="full" id="allBtn">All Draft Players</button>
 
   <div class="msg" id="msg"></div>
-  <div class="pullwrap" id="pull"></div>
+  <div class="pullwrap pgrid" id="pull"></div>
 
   <div class="draftbox">
     <h3 id="boxTitle">Men's Draft</h3>
-    <div id="myList"></div>
+    <div id="myList" class="pgrid"></div>
   </div>
 </section>
 
@@ -329,9 +386,9 @@ button:active:not(:disabled){transform:scale(.95)}
   <div class="tprbar"><i></i></div>
   <div class="msg" id="dreamMsg"></div>
   <h3 class="sechead">Your XI</h3>
-  <div id="dtList"></div>
+  <div id="dtList" class="pgrid"></div>
   <h3 class="sechead">Players, 78–96 OVR</h3>
-  <div class="marketbox" id="dtPool"></div>
+  <div class="pgrid" id="dtPool"></div>
 </section>
 
 <!-- RANKED -->
@@ -396,10 +453,10 @@ button:active:not(:disabled){transform:scale(.95)}
   <input type="search" class="search" id="shopSearch" placeholder="Search players">
 
   <h3 class="sechead">Coin Market 🪙</h3>
-  <div class="marketbox" id="coinMarket"></div>
+  <div class="pgrid" id="coinMarket"></div>
 
   <h3 class="sechead">Gem Signings 💎</h3>
-  <div class="marketbox" id="gemMarket"></div>
+  <div class="pgrid" id="gemMarket"></div>
 
   <div class="msg" id="shopMsg"></div>
 </section>
@@ -763,11 +820,31 @@ const findPlayer = (g, name) => PLAYERS[g].find(p => p[0] === name);
 const ownedPlayers = g => state.own[g].map(n => findPlayer(g, n)).filter(Boolean);
 const sortedPlayers = g => PLAYERS[g].slice().sort((a, b) => b[2] - a[2]);
 const matches = (p, q) => !q || p[0].toLowerCase().includes(q.trim().toLowerCase());
-function cardHTML(p, extra = "") {
-  return `<div class="card ${isDiamond(p[2]) ? "diamond" : ""}">
-    <div>${p[0]}<small>${ROLE[p[1]]}${extra}</small></div>
-    <div class="ovr">${p[2]}</div>
+/* Photos: put a file in the photos folder named like "virat-kohli.jpg".
+   If a photo is missing, the card shows the player's initials instead. */
+function slugName(n) {
+  return n.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+function initialsOf(n) {
+  return n.split(/\s+/).filter(w => /[A-Za-z]/.test(w)).slice(0, 2).map(w => w[0].toUpperCase()).join("");
+}
+function tierClass(r) {
+  return r >= 107 ? "t-diamond" : r >= 90 ? "t-gold" : r >= 80 ? "t-silver" : "t-bronze";
+}
+function cardAction(p, btn = "", owned = false, extra = "") {
+  const tags = p[3] || [];
+  const team = tags.find(t => !IPL_TEAMS.includes(t)) || tags[0] || "";
+  return `<div class="pc ${tierClass(p[2])} ${owned ? "is-owned" : ""}">
+    <div class="pc-ovr">${p[2]}<span class="pc-role">${p[1]}</span></div>
+    <div class="pc-photo"><span>${initialsOf(p[0])}</span><img src="photos/${slugName(p[0])}.jpg" alt="" onerror="this.remove()"></div>
+    <div class="pc-name">${esc(p[0])}</div>
+    <div class="pc-team">${esc(team)}${extra}</div>
+    ${btn ? `<div class="pc-btn">${btn}</div>` : ""}
   </div>`;
+}
+function cardHTML(p, extra = "", owned = false) {
+  return cardAction(p, "", owned, extra ? " · " + extra : "");
 }
 
 /* ============ SCREENS ============ */
@@ -917,7 +994,7 @@ function draftN(n) {
   const pulls = [];
   const remaining = available.slice();
   for (let i = 0; i < count; i++) {
-    const pick = weightedPick(remaining);
+    const pick = pityPick(remaining);
     pulls.push(pick);
     remaining.splice(remaining.indexOf(pick), 1);
     state.own[group].push(pick[0]);
@@ -965,10 +1042,7 @@ document.getElementById("plWomen").onclick = () => { plGroup = "women"; renderAl
 
 function poolRow(p) {
   const owned = state.own[plGroup].includes(p[0]);
-  return `<div class="player-row ${owned ? "owned" : ""}">
-    <div>${p[0]} <small>${ROLE[p[1]]} · ${p[2]}</small></div>
-    <small>${owned ? "Owned" : ""}</small>
-  </div>`;
+  return cardAction(p, "", owned, owned ? " · Owned" : "");
 }
 
 function renderPool() {
@@ -984,7 +1058,7 @@ function renderPool() {
     const items = list.filter(p => t.test(p[2]));
     if (!items.length) return "";
     return `<h3 class="sechead">${t.label}${t.note ? `<span class="tiernote">${t.note}</span>` : ""} (${items.length})</h3>
-      <div class="marketbox">${items.map(poolRow).join("")}</div>`;
+      <div class="pgrid">${items.map(poolRow).join("")}</div>`;
   }).join("");
 }
 
@@ -1428,21 +1502,20 @@ function renderDream() {
   document.querySelector(".tprbar i").style.width = Math.min(100, (tpr / 90) * 100) + "%";
 
   document.getElementById("dtList").innerHTML = xi.length
-    ? xi.map(p => `<div class="player-row"><div>${esc(p[0])} <small>${ROLE[p[1]]} · ${p[2]}</small></div>
-        <button data-toggle="${esc(p[0])}">Remove</button></div>`).join("")
+    ? xi.map(p => cardAction(p, `<button data-toggle="${esc(p[0])}">Remove</button>`, true)).join("")
     : `<div class="none">No players in your XI yet.</div>`;
 
   const cands = dreamCandidates();
   document.getElementById("dtPool").innerHTML = cands.length
     ? cands.map(p => {
         const inXi = xi.some(x => x[0] === p[0]);
-        return `<div class="player-row ${inXi ? "owned" : ""}"><div>${esc(p[0])} <small>${ROLE[p[1]]} · ${p[2]}</small></div>
-          <button data-toggle="${esc(p[0])}">${inXi ? "Remove" : "Add"}</button></div>`;
+        return cardAction(p, `<button data-toggle="${esc(p[0])}">${inXi ? "Remove" : "Add"}</button>`, inXi);
       }).join("")
     : `<div class="none">No players rated 78–96 for this team.</div>`;
 
   document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => toggleXi(b.dataset.toggle));
 }
+
 function showDream(g, team) { dreamCtx = { g, team }; show("dream"); }
 document.getElementById("dreamBack").onclick = () => openDreamStart();
 
@@ -1491,10 +1564,9 @@ function marketRows(cur) {
     const icon = cur === "coins" ? "🪙" : "💎";
     const label = owned ? "Owned" : `${icon} ${price}`;
     const disabled = owned || state[cur] < price;
-    return `<div class="player-row ${owned ? "owned" : ""}">
-      <div>${p[0]} <small>${ROLE[p[1]]} · ${p[2]}</small></div>
-      <button data-cur="${cur}" data-player="${p[0]}" ${disabled ? "disabled" : ""}>${label}</button>
-    </div>`;
+    return cardAction(p,
+      `<button data-cur="${cur}" data-player="${esc(p[0])}" ${disabled ? "disabled" : ""}>${label}</button>`,
+      owned);
   }).join("");
 }
 
@@ -1714,10 +1786,81 @@ function sendChat() {
 document.getElementById("chatSend").onclick = sendChat;
 document.getElementById("chatInput").addEventListener("keydown", e => { if (e.key === "Enter") sendChat(); });
 
+/* ============ ENTRY FLOW ============ */
+function markIntroDone() { try { localStorage.setItem("hc_intro", "1"); } catch (e) {} }
+function introDone() { try { return localStorage.getItem("hc_intro") === "1"; } catch (e) { return false; } }
+function routeNext() {
+  if (!fbReady) return show("credits");
+  if (!fbUser) return show("gate");
+  if (!fbProfile) return show("username");
+  if (!introDone()) return show("intro");
+  show("credits");
+}
+document.getElementById("gateOffline").style.display = fbReady ? "none" : "";
+document.getElementById("gateBtn").onclick = async () => {
+  if (!fbReady) return routeNext();
+  try {
+    const r = await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    fbUser = r.user;
+    const d = await db.collection("users").doc(fbUser.uid).get();
+    fbProfile = d.exists ? d.data() : null;
+    routeNext();
+  } catch (e) {
+    document.getElementById("gateMsg").textContent = e.message;
+  }
+};
+document.getElementById("gateOffline").onclick = () => show("credits");
+document.getElementById("unBtn").onclick = async () => {
+  const name = document.getElementById("unInput").value.trim();
+  if (!name) return toast("Enter a username.");
+  const profile = { uid: fbUser.uid, name, code: fbUser.uid.slice(0, 6).toUpperCase() };
+  await db.collection("users").doc(fbUser.uid).set(profile);
+  fbProfile = profile;
+  subscribeSocialCaches();
+  routeNext();
+};
+document.getElementById("introSkip").onclick = () => { markIntroDone(); show("credits"); };
+document.getElementById("introTut").onclick = () => { tutStep = 0; renderTutorial(); show("tutorial"); };
+
+const TUTORIAL = [
+  ["Draft", "Spend 🎟️ draft tokens in Welcome Draft. Draft 1 or Draft 10. Players rated 107+ get a walkout reveal."],
+  ["Dream Team", "Pick an IPL team or a country, then add players rated 78–96 to your 11-player XI."],
+  ["Play friends", "Tap a Playzone, then challenge a friend with their friend code or UID. Matches run live."],
+  ["Shop", "Coins buy players from the Coin Market. Gems sign players from the Gem Signings list."]
+];
+let tutStep = 0;
+function renderTutorial() {
+  document.getElementById("tutStep").textContent = `Step ${tutStep + 1} of ${TUTORIAL.length}`;
+  document.getElementById("tutTitle").textContent = TUTORIAL[tutStep][0];
+  document.getElementById("tutBody").textContent = TUTORIAL[tutStep][1];
+  document.getElementById("tutNext").textContent = tutStep === TUTORIAL.length - 1 ? "Finish" : "Next";
+}
+document.getElementById("tutNext").onclick = () => {
+  if (tutStep < TUTORIAL.length - 1) { tutStep++; renderTutorial(); }
+  else { markIntroDone(); show("credits"); }
+};
+
+/* Draft guarantees: Top A (107+) every 65 pulls, Top B (90-106) every 15 pulls */
+function pityPick(list) {
+  state.pity = state.pity || { men: { a: 0, b: 0 }, women: { a: 0, b: 0 } };
+  const pc = state.pity[group];
+  pc.a++;
+  pc.b++;
+  let pool = list;
+  if (pc.a >= 65) pool = list.filter(p => p[2] >= 107);
+  else if (pc.b >= 15) pool = list.filter(p => p[2] >= 90 && p[2] < 107);
+  if (!pool.length) pool = list;
+  const pick = weightedPick(pool);
+  if (pick[2] >= 107) { pc.a = 0; pc.b = 0; }
+  else if (pick[2] >= 90) { pc.b = 0; }
+  save();
+  return pick;
+}
+
 /* ============ START-UP ============ */
 renderAll();
 setTimeout(() => show("welcome"), 2500);
-document.getElementById("startBtn").onclick = () => show("credits");
+document.getElementById("startBtn").onclick = () => routeNext();
 document.getElementById("creditsBtn").onclick = () => show("home");
 </script>
 <nav id="nav">
