@@ -1,0 +1,12 @@
+{
+  "name": "HC Mobile",
+  "short_name": "HC Mobile",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14293a",
+  "theme_color": "#14293a",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

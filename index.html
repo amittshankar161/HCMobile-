@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HC Mobile</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14293a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="HC Mobile">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
 :root{--bg:#14293a;--panel:#1f3a50;--chalk:#eef0f2;--accent:#d6402f;--gold:#c89b5b;--mute:#8fa5b6}
 *{box-sizing:border-box}
@@ -385,9 +391,9 @@ button:active:not(:disabled){transform:scale(.95)}
   <div class="dtrate" id="dtRate">TPR 0 / 90</div>
   <div class="tprbar"><i></i></div>
   <div class="msg" id="dreamMsg"></div>
-  <h3 class="sechead">Your XI</h3>
+  <h3 class="sechead">Team XI</h3>
   <div id="dtList" class="pgrid"></div>
-  <h3 class="sechead">Players, 78–96 OVR</h3>
+  <h3 class="sechead">2026 players, 78–96 OVR</h3>
   <div class="pgrid" id="dtPool"></div>
 </section>
 
@@ -518,17 +524,10 @@ button:active:not(:disabled){transform:scale(.95)}
 /* ============ DATA: men from Cricket Players OVR database (Event OVR). Women: placeholder ratings. Format: [name, role, rating] ============ */
 const PLAYERS = {
   men: [
-    ["Sachin Tendulkar", "BAT", 104, ["India"]],
     ["MS Dhoni", "WK", 110, ["India", "Chennai Super Kings"]],
     ["Virat Kohli", "BAT", 103, ["India", "Royal Challengers Bengaluru"]],
     ["Jasprit Bumrah", "BOWL", 102, ["India", "Mumbai Indians"]],
     ["Rohit Sharma", "BAT", 101, ["India", "Mumbai Indians"]],
-    ["Sunil Gavaskar", "BAT", 101, ["India"]],
-    ["Rahul Dravid", "BAT", 101, ["India"]],
-    ["Kapil Dev", "AR", 100, ["India"]],
-    ["Anil Kumble", "BOWL", 100, ["India"]],
-    ["Virender Sehwag", "BAT", 100, ["India"]],
-    ["Yuvraj Singh", "AR", 99, ["India"]],
     ["Suryakumar Yadav", "BAT", 99, ["India", "Mumbai Indians"]],
     ["Ravichandran Ashwin", "AR", 99, ["India"]],
     ["Ravindra Jadeja", "AR", 98, ["India", "Rajasthan Royals"]],
@@ -538,64 +537,25 @@ const PLAYERS = {
     ["Yashasvi Jaiswal", "BAT", 95, ["India", "Rajasthan Royals"]],
     ["Mohammed Shami", "BOWL", 97, ["India", "Lucknow Super Giants"]],
     ["Kuldeep Yadav", "BOWL", 95, ["India", "Delhi Capitals"]],
-    ["Sir Don Bradman", "BAT", 110, ["Australia"]],
-    ["Shane Warne", "BOWL", 104, ["Australia"]],
-    ["Ricky Ponting", "BAT", 102, ["Australia"]],
-    ["Glenn McGrath", "BOWL", 102, ["Australia"]],
-    ["Adam Gilchrist", "WK", 102, ["Australia"]],
-    ["Steve Waugh", "BAT", 100, ["Australia"]],
-    ["Matthew Hayden", "BAT", 100, ["Australia"]],
-    ["Brett Lee", "BOWL", 99, ["Australia"]],
     ["Steve Smith", "BAT", 101, ["Australia"]],
     ["Pat Cummins", "BOWL", 100, ["Australia", "Sunrisers Hyderabad"]],
     ["Mitchell Starc", "BOWL", 99, ["Australia", "Delhi Capitals"]],
     ["Travis Head", "BAT", 98, ["Australia", "Sunrisers Hyderabad"]],
-    ["David Warner", "BAT", 98, ["Australia"]],
     ["Glenn Maxwell", "AR", 97, ["Australia"]],
     ["Josh Hazlewood", "BOWL", 96, ["Australia", "Royal Challengers Bengaluru"]],
-    ["Sir Garfield Sobers", "AR", 104, ["West Indies"]],
-    ["Sir Vivian Richards", "BAT", 103, ["West Indies"]],
-    ["Brian Lara", "BAT", 103, ["West Indies"]],
-    ["Malcolm Marshall", "BOWL", 101, ["West Indies"]],
-    ["Curtly Ambrose", "BOWL", 101, ["West Indies"]],
-    ["Chris Gayle", "BAT", 100, ["West Indies"]],
     ["Sunil Narine", "AR", 98, ["West Indies", "Kolkata Knight Riders"]],
     ["Andre Russell", "AR", 98, ["West Indies"]],
     ["Nicholas Pooran", "WK", 96, ["West Indies", "Lucknow Super Giants"]],
-    ["Kieron Pollard", "AR", 97, ["West Indies"]],
-    ["Wasim Akram", "BOWL", 102, ["Pakistan"]],
-    ["Imran Khan", "AR", 102, ["Pakistan"]],
-    ["Waqar Younis", "BOWL", 101, ["Pakistan"]],
-    ["Inzamam-ul-Haq", "BAT", 99, ["Pakistan"]],
-    ["Javed Miandad", "BAT", 100, ["Pakistan"]],
-    ["Shoaib Akhtar", "BOWL", 99, ["Pakistan"]],
-    ["Shahid Afridi", "AR", 98, ["Pakistan"]],
     ["Babar Azam", "BAT", 98, ["Pakistan"]],
     ["Shaheen Afridi", "BOWL", 97, ["Pakistan"]],
     ["Mohammad Rizwan", "WK", 96, ["Pakistan"]],
-    ["Jacques Kallis", "AR", 103, ["South Africa"]],
-    ["AB de Villiers", "BAT", 102, ["South Africa"]],
-    ["Dale Steyn", "BOWL", 101, ["South Africa"]],
-    ["Allan Donald", "BOWL", 100, ["South Africa"]],
-    ["Shaun Pollock", "AR", 99, ["South Africa"]],
     ["Kagiso Rabada", "BOWL", 97, ["South Africa", "Gujarat Titans"]],
     ["Quinton de Kock", "WK", 96, ["South Africa"]],
     ["Heinrich Klaasen", "BAT", 97, ["South Africa", "Sunrisers Hyderabad"]],
-    ["Sir Jack Hobbs", "BAT", 102, ["England"]],
-    ["W.G. Grace", "AR", 101, ["England"]],
-    ["Sir Alastair Cook", "BAT", 100, ["England"]],
-    ["James Anderson", "BOWL", 100, ["England"]],
-    ["Stuart Broad", "BOWL", 99, ["England"]],
     ["Joe Root", "BAT", 101, ["England"]],
     ["Ben Stokes", "AR", 99, ["England"]],
     ["Jos Buttler", "WK", 98, ["England", "Gujarat Titans"]],
     ["Phil Salt", "BAT", 94, ["England", "Royal Challengers Bengaluru"]],
-    ["Muttiah Muralitharan", "BOWL", 103, ["Sri Lanka"]],
-    ["Kumar Sangakkara", "WK", 102, ["Sri Lanka"]],
-    ["Mahela Jayawardene", "BAT", 100, ["Sri Lanka"]],
-    ["Sanath Jayasuriya", "AR", 100, ["Sri Lanka"]],
-    ["Lasith Malinga", "BOWL", 100, ["Sri Lanka"]],
-    ["Sir Richard Hadlee", "BOWL", 102, ["New Zealand"]],
     ["Kane Williamson", "BAT", 100, ["New Zealand"]],
     ["Trent Boult", "BOWL", 97, ["New Zealand", "Mumbai Indians"]],
     ["Rachin Ravindra", "AR", 93, ["New Zealand"]],
@@ -746,12 +706,9 @@ const PLAYERS = {
   ],
   women: [
     ["Ellyse Perry", "AR", 93, ["Australia"]],
-    ["Meg Lanning", "BAT", 92, ["Australia"]],
     ["Alyssa Healy", "WK", 91, ["Australia"]],
     ["Smriti Mandhana", "BAT", 91, ["India"]],
     ["Nat Sciver-Brunt", "AR", 90, ["England"]],
-    ["Jhulan Goswami", "BOWL", 90, ["India"]],
-    ["Mithali Raj", "BAT", 90, ["India"]],
     ["Harmanpreet Kaur", "BAT", 89, ["India"]],
     ["Sophie Ecclestone", "BOWL", 89, ["England"]],
     ["Beth Mooney", "BAT", 88, ["Australia"]],
@@ -762,11 +719,9 @@ const PLAYERS = {
     ["Heather Knight", "BAT", 87, ["England"]],
     ["Shafali Verma", "BAT", 86, ["India"]],
     ["Marizanne Kapp", "AR", 86, ["South Africa"]],
-    ["Charlotte Edwards", "BAT", 86, ["England"]],
     ["Chamari Athapaththu", "BAT", 85, ["Sri Lanka"]],
     ["Megan Schutt", "BOWL", 85, ["Australia"]],
     ["Stafanie Taylor", "AR", 85, ["West Indies"]],
-    ["Karen Rolton", "BAT", 88, ["Australia"]],
     ["Richa Ghosh", "WK", 84, ["India"]],
     ["Renuka Singh", "BOWL", 84, ["India"]]
   ]
@@ -805,7 +760,7 @@ const FIREBASE_CONFIG = {
 };
 
 /* ============ SAVE STATE ============ */
-const DEFAULTS = { coins: 1000, gems: 100, tokens: 10, own: { men: [], women: [] }, dream: {} };
+const DEFAULTS = { coins: 1000, gems: 100, tokens: 10, own: { men: [], women: [] }, dream: {}, dreamChoice: null };
 let state = JSON.parse(JSON.stringify(DEFAULTS));
 try {
   const saved = JSON.parse(localStorage.getItem("hc_mobile"));
@@ -871,7 +826,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-nav]");
   if (!b) return;
   const k = b.dataset.nav;
-  if (k === "dream") openDreamStart();
+  if (k === "dream") openDream();
   else if (k === "social") openSocial();
   else show(k);
 });
@@ -1102,6 +1057,18 @@ function myTeamRating(g, team) {
   const ps = ((state.dream || {})[g + ":" + team] || []).map(n => findPlayer(g, n)).filter(Boolean);
   return ps.length ? avgRating(ps) : myRating(g);
 }
+/* Team XI is built automatically from that team's 2026 players (best per role, rated 78-96) */
+function autoXi(g, team) {
+  const cands = PLAYERS[g].filter(p => p[3].includes(team) && p[2] >= 78 && p[2] <= 96).sort((a, b) => b[2] - a[2]);
+  const xi = [];
+  for (const role of Object.keys(NEED)) xi.push(...cands.filter(p => p[1] === role).slice(0, NEED[role]));
+  return xi;
+}
+function ratingFor(g, team) {
+  if (!team) return myRating(g);
+  const xi = autoXi(g, team);
+  return xi.length ? avgRating(xi) : teamRating(g, team);
+}
 function otherOf(arr, exclude) {
   const c = arr.filter(x => x !== exclude);
   return c[Math.floor(Math.random() * c.length)];
@@ -1159,10 +1126,33 @@ function renderChallenges() {
 }
 
 function acceptChallenge(id) {
+  const m = matchesCache.find(x => x.id === id);
+  if (!m) return;
+  if (m.kind === "ipl" || m.kind === "wcc") {
+    const items = m.kind === "ipl" ? IPL_TEAMS : countriesOf(m.gender || "men");
+    return openPicker({
+      title: m.kind === "ipl" ? "Pick your IPL team" : "Pick your country",
+      sub: `Challenge from ${m.names[m.players[0]]}`,
+      items: () => items.map(t => ({ label: t, team: t })),
+      onPick: it => finishAccept(id, it.team),
+      back: () => show("social")
+    });
+  }
+  finishAccept(id, null);
+}
+function finishAccept(id, team) {
+  const m = matchesCache.find(x => x.id === id);
+  if (!m) return;
   const me = fbUser.uid;
-  db.collection("matches").doc(id).update({
-    status: "active", [`ratings.${me}`]: myRating("men"), log: "Match on! Pick a number."
-  }).then(() => openMatch(id));
+  const g = m.gender || "men";
+  const upd = { status: "active", [`ratings.${me}`]: ratingFor(g, team), log: "Match on! Pick a number." };
+  if (team) {
+    const senderTeam = (m.teams || {})[m.players[0]] || "";
+    const label = m.kind === "ipl" ? "IPL" : `WCC ${g === "men" ? "Men's" : "Women's"}`;
+    upd[`teams.${me}`] = team;
+    upd.title = `${label} · ${senderTeam} vs ${team}`;
+  }
+  db.collection("matches").doc(id).update(upd).then(() => openMatch(id));
 }
 
 /* Challenge screen: choose a friend by code, UID, or from your friends list */
@@ -1178,7 +1168,7 @@ function openChallenge(cfg) {
 document.getElementById("chBack").onclick = () => show("home");
 function renderChallengeScreen() {
   document.getElementById("chTitle").textContent = chCfg.title;
-  document.getElementById("chSub").textContent = `Your rating ${myRating("men")} · pick a friend`;
+  document.getElementById("chSub").textContent = `Your rating ${ratingFor(chCfg.gender || "men", chCfg.team)} · pick a friend`;
   const list = document.getElementById("chFriends");
   list.innerHTML = friendsCache.length
     ? `<p class="sub">Your friends</p>` + friendsCache.map(f =>
@@ -1210,8 +1200,9 @@ async function sendChallenge(uid, name) {
     players: [me, uid],
     names: { [me]: fbProfile.name, [uid]: name },
     kind: chCfg.kind, mode: chCfg.mode || "", round: chCfg.round || 0,
+    gender: chCfg.gender || "men", teams: { [me]: chCfg.team || "" },
     title: chCfg.title, wickets: chCfg.wickets,
-    status: "pending", ratings: { [me]: myRating("men") },
+    status: "pending", ratings: { [me]: ratingFor(chCfg.gender || "men", chCfg.team) },
     picks: {}, runs: { [me]: 0, [uid]: 0 }, wkts: 0, inn: 1, bat: me, target: 0,
     ballNo: 0, log: `Waiting for ${name} to accept.`, done: {},
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -1379,10 +1370,10 @@ function startTournament(round) {
   openChallenge({ kind: "tournament", round, wickets: 3, title: `Tournament · Round ${round} of 3` });
 }
 function startIpl(team) {
-  openChallenge({ kind: "ipl", wickets: 5, title: `IPL · ${team}` });
+  openChallenge({ kind: "ipl", gender: "men", team, wickets: 5, title: `IPL · ${team}` });
 }
 function startWcc(g, country) {
-  openChallenge({ kind: "wcc", wickets: 5, title: `WCC ${g === "men" ? "Men's" : "Women's"} · ${country}` });
+  openChallenge({ kind: "wcc", gender: g, team: country, wickets: 5, title: `WCC ${g === "men" ? "Men's" : "Women's"} · ${country}` });
 }
 
 /* ============ RANKED LADDER (1v1, 2v2, 3v3) ============ */
@@ -1494,30 +1485,33 @@ function renderDream() {
   const { g, team } = dreamCtx;
   document.getElementById("dreamTitle").textContent = team;
   document.getElementById("dreamSub").textContent =
-    `${g === "men" ? "Men's" : "Women's"} · ${IPL_TEAMS.includes(team) ? "IPL team" : "Country"} · Players 78–96 OVR`;
+    `${g === "men" ? "Men's" : "Women's"} · ${IPL_TEAMS.includes(team) ? "IPL team" : "Country"} · 2026 squad`;
 
-  const xi = xiPlayers();
-  const tpr = xi.length ? Math.round(xi.reduce((s, p) => s + p[2], 0) / xi.length) : 0;
+  const xi = autoXi(g, team);
+  const tpr = xi.length ? avgRating(xi) : 0;
   document.getElementById("dtRate").textContent = `TPR ${tpr} / 90 · XI ${xi.length}/11`;
   document.querySelector(".tprbar i").style.width = Math.min(100, (tpr / 90) * 100) + "%";
-
   document.getElementById("dtList").innerHTML = xi.length
-    ? xi.map(p => cardAction(p, `<button data-toggle="${esc(p[0])}">Remove</button>`, true)).join("")
-    : `<div class="none">No players in your XI yet.</div>`;
+    ? xi.map(p => cardAction(p)).join("")
+    : `<div class="none">No 2026 players rated 78–96 for this team yet.</div>`;
 
   const cands = dreamCandidates();
   document.getElementById("dtPool").innerHTML = cands.length
-    ? cands.map(p => {
-        const inXi = xi.some(x => x[0] === p[0]);
-        return cardAction(p, `<button data-toggle="${esc(p[0])}">${inXi ? "Remove" : "Add"}</button>`, inXi);
-      }).join("")
-    : `<div class="none">No players rated 78–96 for this team.</div>`;
-
-  document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => toggleXi(b.dataset.toggle));
+    ? cands.map(p => cardAction(p)).join("")
+    : `<div class="none">No 2026 players rated 78–96 for this team.</div>`;
 }
-
-function showDream(g, team) { dreamCtx = { g, team }; show("dream"); }
-document.getElementById("dreamBack").onclick = () => openDreamStart();
+function showDream(g, team) {
+  dreamCtx = { g, team };
+  state.dreamChoice = { g, team };
+  save();
+  show("dream");
+}
+/* Opens Dream Team on the saved team. The picker only shows the first time. */
+function openDream() {
+  if (state.dreamChoice && state.dreamChoice.team) return showDream(state.dreamChoice.g, state.dreamChoice.team);
+  openDreamStart();
+}
+document.getElementById("dreamBack").onclick = () => show("home");
 
 function openDreamStart() {
   openPicker({
@@ -1545,7 +1539,7 @@ function openCountryDream() {
     back: () => openDreamStart()
   });
 }
-document.getElementById("goDream").onclick = () => openDreamStart();
+document.getElementById("goDream").onclick = () => openDream();
 
 /* ============ SHOP ============ */
 let shopGroup = "men";
@@ -1871,5 +1865,10 @@ document.getElementById("creditsBtn").onclick = () => show("home");
   <button data-nav="social">💬<small>Social</small></button>
 </nav>
 <div id="toast"></div>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+</script>
 </body>
 </html>
